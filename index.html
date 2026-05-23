@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AHMED-HAMED - Protection Tools</title>
+    <style>
+        :root {
+            --bg-main: #1e1e2e;
+            --bg-card: #252538;
+            --accent-pink: #f5c2e7;
+            --accent-purple: #cba6f7;
+            --accent-blue: #74c7ec;
+            --accent-green: #a6e3a1;
+            --text-main: #fcfafa;
+            --text-gold: #ffd000;
+        }
+/* 🚫 منع تحديد النصوص بالماوس في الصفحة بالكامل */
+body {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}
+
+/* 💎 تعديل حاوية التوست لتظهر في أعلى المنتصف 💎 */
+#toast-container {
+    position: fixed;
+    top: 30px; /* المسافة من أعلى الشاشة */
+    left: 50%;
+    transform: translateX(-50%); /* لضمان التوسط التام في المنتصف */
+    z-index: 9999;
+}
+
+.custom-toast {
+    background-color: #f38ba8; /* لون أحمر تحذيري */
+    color: #11111b;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    opacity: 0;
+    transform: translateY(-20px); /* 🌟 تعديل الحركة لتأتي انسيابية من الأعلى */
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    border-left: 5px solid #11111b;
+}
+
+.custom-toast.show {
+    opacity: 1;
+    transform: translateY(0); /* العودة للمسار الطبيعي عند الظهور */
+}
+
+
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 750px;
+            width: 100%;
+            background-color: var(--bg-card);
+            border: 1px solid rgba(203, 166, 247, 0.2);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid rgba(245, 194, 231, 0.1);
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: var(--accent-pink);
+            font-size: 24px;
+            font-weight: 900;
+            margin: 0 0 10px 0;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            color: var(--text-gold);
+            font-size: 16px;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .tool-card {
+            background: rgba(255, 255, 255, 0.02);
+            border-right: 4px solid var(--accent-purple);
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 4px 10px 10px 4px;
+            transition: transform 0.2s;
+        }
+
+        .tool-card:hover {
+            transform: scale(1.01);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .tool-card.launcher {
+            border-right-color: #ffd000;
+        }
+
+        .tool-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffd000;
+            margin-top: 0;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tool-card.launcher .tool-title {
+            color: var(--accent-blue);
+        }
+
+        .tool-desc {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #f5f5f5;
+            margin: 0 0 12px 0;
+        }
+
+        .features-list {
+            margin: 0;
+            padding-right: 20px;
+            list-style-type: square;
+        }
+
+        .features-list li {
+            font-size: 13px;
+            color: #f5f5f5;
+            margin-bottom: 5px;
+        }
+
+        .features-list li strong {
+            color: var(--text-main);
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-telegram {
+            display: inline-block;
+            background-color: var(--accent-blue);
+            color: #11111b;
+            text-decoration: none;
+            padding: 10px 25px;
+            font-weight: bold;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+
+        .btn-telegram:hover {
+            background-color: #89b4fa;
+        }
+
+        .rights {
+            font-size: 20px;
+            color: #fff200;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>⚡ AHMED-HAMED SOFTWARE PROTECTION python ⚡</h1>
+            <p>الحزمة البرمجية المتكاملة لتشفير وحماية ملفات البايثون</p>
+        </div>
+
+        <!-- كرت أداة الفحص -->
+        <div class="tool-card launcher">
+            <div class="tool-title">🚀 1. أداة التشغيل والفحص التلقائي (فحص مكتبات التشفير)</div>
+            <p class="tool-desc">البوابة الذكية والمؤمنة لتشغيل حزمة الحماية. تعمل كـ مفتاح أمان يتأكد من جاهزية نظام التشغيل لاستيعاب عمليات التشفير دون حدوث أي انهيارات مباغتة.</p>
+            <ul class="features-list">
+                <li><strong>فحص البيئة الجذري:</strong> يتحقق بشكل صامت ومباشر من سجلات نظام الويندوز لضمان توفر لغة بايثون.</li>
+                <li><strong>التثبيت الذكي الصامت:</strong> في حال عدم وجود بايثون أو نقص أدوات (Pyarmor / PyInstaller)، يقوم بتحميلها وتثبيتها من الخوادم الرسمية تلقائياً بنقرة واحدة وبدون أي تدخل يدوي.</li>
+                <li><strong>الولوج الآمن السريع:</strong> يضمن تشغيل أداة التشفير الرئيسية بصلاحيات كاملة ومستقرة تماماً.</li>
+            </ul>
+        </div>
+
+        <!-- كرت الأداة الرئيسية -->
+        <div class="tool-card">
+            <div class="tool-title">🛡️ 2. أداة التشفير القوي (AHMED-HAMED-TOOL)</div>
+            <p class="tool-desc">القلب النابض للحزمة والمصمم خصيصاً للمطورين لحماية حقوقهم الفكرية. يقوم بتحويل كود البايثون المكتوب إلى رموز معماة يستحيل الهندسة العكسية لها أو تفكيكها.</p>
+            <ul class="features-list">
+                <li><strong>تشفير وتحويل متزامن (EXE):</strong> يدمج بين قوة تعمية Pyarmor وسرعة حزم وثبات PyInstaller لإنتاج ملف تنفيذي واحد صلب.</li>
+                <li><strong>التنظيف الذكي الآمن:</strong> يقوم بمسح وتطهير كافة المجلدات المؤقتة وكاش البناء الزائد فور انتهاء العملية، مع الحفاظ المطلق على ملف الإعدادات الخاص بك (config).</li>
+                <li><strong>واجهة مستخدم فخمة:</strong> تحكم كامل، تحديث فوري لقائمة الملفات المستهدفة، ودعم كامل للعمليات الخلفية (Threading) لمنع تجمد الأداة أثناء البناء.</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <a href="https://t.me/mr_kiyan" target="_blank" class="btn-telegram">📢 انضم لقناتنا الرسمية على تليجرام</a>
+<a href="https://www.mediafire.com/file/byl5f7drfi19siv/AHMED-HAMED_SW_PY.exe/file" target="_blank" class="btn-telegram">📢 تحميل الاداة الان</a>
+            <div class="rights">تصميم وبرمجة أحمد حامد البلوي © جميع الحقوق محفوظة</div>
+        </div>
+    </div>
+
+<!-- حاوية التوست والرسالة التحذيرية -->
+<div id="toast-container">
+    <div id="toast-notification" class="custom-toast">
+        <span>⚠️</span>
+        <span>عذراً، تم تعطيل هذه الميزة لحماية الحقوق الفكرية للكود!</span>
+    </div>
+</div>
+
+<script>
+    let toastTimeout;
+    const toast = document.getElementById('toast-notification');
+
+    // دالة إظهار التوست الاحترافي وتوقيته
+    function showWarningToast() {
+        clearTimeout(toastTimeout);
+        toast.classList.add('show');
+        
+        // يختفي التوست تلقائياً بعد 3 ثوانٍ
+        toastTimeout = setTimeout(() => {
+            toast.classList.remove('show');
+        }, 3000);
+    }
+
+    // 1. منع فتح القائمة عند الضغط كليك يمين وإظهار التوست
+    document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        showWarningToast();
+    });
+
+    // 2. منع اختصارات لوحة التحكم الخاصة بالمطورين (F12, Ctrl+Shift+I, Ctrl+U, إلخ)
+    document.addEventListener('keydown', function(e) {
+        if (
+            e.key === 'F12' || 
+            (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'C' || e.key === 'c' || e.key === 'J' || e.key === 'j')) || 
+            (e.ctrlKey && (e.key === 'U' || e.key === 'u' || e.key === 'S' || e.key === 's'))
+        ) {
+            e.preventDefault();
+            showWarningToast();
+        }
+    });
+</script>
+
+
+</body>
+</html>
